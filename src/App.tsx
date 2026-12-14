@@ -817,7 +817,7 @@ const AtivoCard = ({ ativo, dbUser, onEdit, onDelete, onShowHelp }: { ativo: Ati
               <div className="flex items-center justify-between bg-zinc-950 px-3 py-2 rounded-lg border border-zinc-800/50">
                 <div className="flex items-center gap-2">
                   <Save size={14} className="text-emerald-500" />
-                  <span className="text-zinc-500 text-xs font-bold uppercase">Backup</span>
+                  <span className="text-zinc-500 text-xs font-bold uppercase">{ativo.categoriaAcesso === 'Network Assets' ? 'Anexo' : 'Backup'}</span>
                 </div>
                 <button 
                   onClick={downloadBackup}
@@ -3025,7 +3025,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   required
                   value={formData.nomeFantasia}
                   onChange={e => setFormData({...formData, nomeFantasia: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3033,7 +3033,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                 <input 
                   value={formData.razaoSocial}
                   onChange={e => setFormData({...formData, razaoSocial: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3041,7 +3041,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                 <input 
                   value={formData.cnpj}
                   onChange={e => setFormData({...formData, cnpj: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3049,7 +3049,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                 <input 
                   value={formData.website}
                   onChange={e => setFormData({...formData, website: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
             </div>
@@ -3067,7 +3067,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   <input 
                     value={formData.contatoNome}
                     onChange={e => setFormData({...formData, contatoNome: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3075,7 +3075,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   <input 
                     value={formData.contatoTelefone}
                     onChange={e => setFormData({...formData, contatoTelefone: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3083,7 +3083,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   <input 
                     value={formData.contatoEmail}
                     onChange={e => setFormData({...formData, contatoEmail: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
               </div>
@@ -3099,7 +3099,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   <input 
                     value={formData.nocNome}
                     onChange={e => setFormData({...formData, nocNome: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3107,7 +3107,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   <input 
                     value={formData.nocTelefone}
                     onChange={e => setFormData({...formData, nocTelefone: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3115,7 +3115,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   <input 
                     value={formData.nocEmail}
                     onChange={e => setFormData({...formData, nocEmail: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
               </div>
@@ -3133,7 +3133,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                 <input 
                   value={formData.cep}
                   onChange={e => setFormData({...formData, cep: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3141,7 +3141,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                 <input 
                   value={formData.pais}
                   onChange={e => setFormData({...formData, pais: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3149,7 +3149,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                 <input 
                   value={formData.estado}
                   onChange={e => setFormData({...formData, estado: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3157,7 +3157,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                 <input 
                   value={formData.cidade}
                   onChange={e => setFormData({...formData, cidade: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2 md:col-span-2">
@@ -3165,7 +3165,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                 <input 
                   value={formData.endereco}
                   onChange={e => setFormData({...formData, endereco: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2 md:col-span-3">
@@ -3174,7 +3174,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   value={formData.geolocalizacao}
                   onChange={e => setFormData({...formData, geolocalizacao: e.target.value})}
                   placeholder="-X.00101010101101, -XX.00101010101101"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
             </div>
@@ -3197,7 +3197,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                   </div>
                   <input 
                     type="file" 
-                    className="hidden" 
+                    className="hidden text-emerald-300 placeholder:text-emerald-500 caret-emerald-300" 
                     multiple 
                     onChange={handleFileUpload}
                     accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
@@ -3263,7 +3263,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                         setFormData({...formData, infraestrutura: newInfra});
                       }}
                       placeholder="Ex: AS264926"
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                     />
                   </div>
                   <div className="space-y-2">
@@ -3276,7 +3276,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                         setFormData({...formData, infraestrutura: newInfra});
                       }}
                       placeholder="Ex: 168.228.176.0/22"
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                     />
                   </div>
                   <div className="space-y-2">
@@ -3289,7 +3289,7 @@ function ClienteForm({ onClose, user, initialData, onSave }: { onClose: () => vo
                         setFormData({...formData, infraestrutura: newInfra});
                       }}
                       placeholder="Ex: 2804:3004::/32"
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                     />
                   </div>
                   
@@ -3455,7 +3455,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   required
                   value={formData.categoriaAcesso}
                   onChange={e => setFormData({...formData, categoriaAcesso: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-white appearance-none"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 appearance-none text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 >
                   <option value="Servers">Servers</option>
                   <option value="Web Applications">Web Applications</option>
@@ -3473,7 +3473,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   value={formData.nome}
                   onChange={e => setFormData({...formData, nome: e.target.value})}
                   placeholder="Ex: Proxmox 01 - Srv01"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3483,7 +3483,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   value={formData.tipo}
                   onChange={e => setFormData({...formData, tipo: e.target.value})}
                   placeholder="Ex: Hypervisor, Router, DNS"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3493,7 +3493,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   value={formData.fabricante}
                   onChange={e => setFormData({...formData, fabricante: e.target.value})}
                   placeholder="Ex: Proxmox, Cisco, MikroTik"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3501,7 +3501,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                 <input 
                   value={formData.modelo}
                   onChange={e => setFormData({...formData, modelo: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3510,7 +3510,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   value={formData.popLocation}
                   onChange={e => setFormData({...formData, popLocation: e.target.value})}
                   placeholder="Ex: POP-SP, DC-01, Rack 02"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 />
               </div>
               <div className="space-y-2">
@@ -3518,7 +3518,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                 <select 
                   value={formData.status}
                   onChange={e => setFormData({...formData, status: e.target.value})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-white appearance-none"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 appearance-none text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 >
                   <option value="Ativo">Ativo</option>
                   <option value="Inativo">Inativo</option>
@@ -3541,7 +3541,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                     value={formData.networkTopologyLink}
                     onChange={e => setFormData({...formData, networkTopologyLink: e.target.value})}
                     placeholder="https://app.diagrams.net/..."
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3563,7 +3563,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                         reader.readAsDataURL(file);
                       }
                     }}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-500/10 file:text-emerald-500 hover:file:bg-emerald-500/20"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-500/10 file:text-emerald-500 hover:file:bg-emerald-500/20 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                   {formData.networkTopologyFileName && (
                     <p className="text-xs text-emerald-500 mt-1">Arquivo carregado: {formData.networkTopologyFileName}</p>
@@ -3584,7 +3584,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <select 
                     value={formData.linkType}
                     onChange={e => setFormData({...formData, linkType: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-white appearance-none"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 appearance-none text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   >
                     <option value="Upstream">Upstream</option>
                     <option value="Downstream">Downstream</option>
@@ -3595,7 +3595,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.idCircuito}
                     onChange={e => setFormData({...formData, idCircuito: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3603,7 +3603,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.velocidadeContratada}
                     onChange={e => setFormData({...formData, velocidadeContratada: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3611,7 +3611,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.enlaceIpv4}
                     onChange={e => setFormData({...formData, enlaceIpv4: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3619,7 +3619,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.idVlanIpv4}
                     onChange={e => setFormData({...formData, idVlanIpv4: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3627,7 +3627,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.enlaceIpv6}
                     onChange={e => setFormData({...formData, enlaceIpv6: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3635,7 +3635,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.idVlanIpv6}
                     onChange={e => setFormData({...formData, idVlanIpv6: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3643,7 +3643,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.multihop}
                     onChange={e => setFormData({...formData, multihop: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3651,7 +3651,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.multihopIpv6}
                     onChange={e => setFormData({...formData, multihopIpv6: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3659,7 +3659,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.communityBlackhole}
                     onChange={e => setFormData({...formData, communityBlackhole: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3667,7 +3667,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.enderecoAbordagem}
                     onChange={e => setFormData({...formData, enderecoAbordagem: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3675,7 +3675,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.contatoNoc}
                     onChange={e => setFormData({...formData, contatoNoc: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3684,7 +3684,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                     type="email"
                     value={formData.emailNoc}
                     onChange={e => setFormData({...formData, emailNoc: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
               </div>
@@ -3702,7 +3702,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.idCircuito}
                     onChange={e => setFormData({...formData, idCircuito: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3710,7 +3710,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.enderecoCliente}
                     onChange={e => setFormData({...formData, enderecoCliente: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3718,7 +3718,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.velocidadeContratada}
                     onChange={e => setFormData({...formData, velocidadeContratada: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3726,7 +3726,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.enlaceIpv4}
                     onChange={e => setFormData({...formData, enlaceIpv4: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3734,7 +3734,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.enlaceIpv6}
                     onChange={e => setFormData({...formData, enlaceIpv6: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3742,7 +3742,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.idVlanIpv4}
                     onChange={e => setFormData({...formData, idVlanIpv4: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3750,7 +3750,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.ipv4Publico}
                     onChange={e => setFormData({...formData, ipv4Publico: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3758,7 +3758,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.ipv6Publico}
                     onChange={e => setFormData({...formData, ipv6Publico: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3766,7 +3766,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.pppoeUser}
                     onChange={e => setFormData({...formData, pppoeUser: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3775,7 +3775,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                     type="password"
                     value={formData.pppoePassword}
                     onChange={e => setFormData({...formData, pppoePassword: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3783,7 +3783,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.lastMile}
                     onChange={e => setFormData({...formData, lastMile: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -3791,7 +3791,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                   <input 
                     value={formData.contatoLastMile}
                     onChange={e => setFormData({...formData, contatoLastMile: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
               </div>
@@ -3810,7 +3810,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                     <input 
                       value={formData.ipv4Hostname}
                       onChange={e => setFormData({...formData, ipv4Hostname: e.target.value})}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                     />
                   </div>
                   <div className="space-y-2">
@@ -3818,7 +3818,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                     <input 
                       value={formData.ipv6Hostname}
                       onChange={e => setFormData({...formData, ipv6Hostname: e.target.value})}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                     />
                   </div>
                   <div className="space-y-2">
@@ -3826,7 +3826,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                     <input 
                       value={formData.urlFqdnDomain}
                       onChange={e => setFormData({...formData, urlFqdnDomain: e.target.value})}
-                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                     />
                   </div>
                 </div>
@@ -3844,7 +3844,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                         value={formData.sshPort}
                         onChange={e => setFormData({...formData, sshPort: e.target.value})}
                         placeholder="22"
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                       />
                     </div>
                     <div className="space-y-2">
@@ -3852,7 +3852,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                       <input 
                         value={formData.sshUser}
                         onChange={e => setFormData({...formData, sshUser: e.target.value})}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                       />
                     </div>
                     <div className="space-y-2">
@@ -3861,7 +3861,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                         type="password"
                         value={formData.sshPassword}
                         onChange={e => setFormData({...formData, sshPassword: e.target.value})}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                       />
                     </div>
                     <div className="space-y-2">
@@ -3870,7 +3870,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                         type="password"
                         value={formData.consolePassword}
                         onChange={e => setFormData({...formData, consolePassword: e.target.value})}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                       />
                     </div>
                   </div>
@@ -3887,7 +3887,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                         value={formData.otherPort}
                         onChange={e => setFormData({...formData, otherPort: e.target.value})}
                         placeholder="80, 443, 8080"
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                       />
                     </div>
                     <div className="space-y-2">
@@ -3895,7 +3895,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                       <input 
                         value={formData.otherUser}
                         onChange={e => setFormData({...formData, otherUser: e.target.value})}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                       />
                     </div>
                     <div className="space-y-2">
@@ -3904,7 +3904,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                         type="password"
                         value={formData.otherPassword}
                         onChange={e => setFormData({...formData, otherPassword: e.target.value})}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                       />
                     </div>
                     <div className="space-y-2">
@@ -3912,7 +3912,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                       <input 
                         value={formData.snmpCommunity}
                         onChange={e => setFormData({...formData, snmpCommunity: e.target.value})}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 font-mono text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                       />
                     </div>
                   </div>
@@ -3932,11 +3932,11 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
           {formData.categoriaAcesso === 'Network Assets' && (
             <div className="space-y-4 mt-4">
               <h4 className="text-sm font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-2">
-                <Save size={16} /> Backup do Ativo
+                <Save size={16} /> Anexo do Ativo
               </h4>
               <div className="grid grid-cols-1 gap-4">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-zinc-500">Arquivo de Backup (Upload)</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-zinc-500">Arquivo de Anexo (Upload)</label>
                   <input 
                     type="file"
                     onChange={e => {
@@ -3958,7 +3958,7 @@ function AtivoForm({ onClose, user, clienteId, initialData, onSave }: { onClose:
                         reader.readAsDataURL(file);
                       }
                     }}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-500/10 file:text-emerald-500 hover:file:bg-emerald-500/20"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-500/10 file:text-emerald-500 hover:file:bg-emerald-500/20 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                   {formData.backupFileName && (
                     <div className="flex items-center justify-between bg-zinc-950/50 p-3 rounded-xl border border-zinc-800/50 mt-2">
@@ -4075,7 +4075,7 @@ function UserForm({ onClose, initialData, clientes, onSave }: { onClose: () => v
                     value={formData.email}
                     onChange={e => setFormData({...formData, email: e.target.value})}
                     placeholder="exemplo@email.com"
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-white"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 <div className="space-y-2">
@@ -4087,7 +4087,7 @@ function UserForm({ onClose, initialData, clientes, onSave }: { onClose: () => v
                     onChange={e => setFormData({...formData, password: e.target.value})}
                     placeholder="••••••••"
                     minLength={6}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-white"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
               </>
@@ -4105,7 +4105,7 @@ function UserForm({ onClose, initialData, clientes, onSave }: { onClose: () => v
                   name="role"
                   value={formData.role}
                   onChange={e => setFormData({...formData, role: e.target.value as any})}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-white appearance-none"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 appearance-none text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                 >
                   <option value="viewer">Viewer (Leitura)</option>
                   <option value="cliente">Cliente (Acesso Restrito)</option>
@@ -4126,7 +4126,7 @@ function UserForm({ onClose, initialData, clientes, onSave }: { onClose: () => v
                     name="clienteId"
                     value={formData.clienteId}
                     onChange={e => setFormData({...formData, clienteId: e.target.value})}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-white appearance-none"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 appearance-none text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   >
                     <option value="">Selecione um cliente...</option>
                     {clientes.map(c => (
@@ -4271,7 +4271,7 @@ function CommandForm({ onClose, user, initialData, addToast, onSave }: { onClose
                 value={formData.titulo}
                 onChange={e => setFormData({...formData, titulo: e.target.value})}
                 placeholder="Ex: Criar VLAN"
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
               />
             </div>
             <div className="space-y-2">
@@ -4279,7 +4279,7 @@ function CommandForm({ onClose, user, initialData, addToast, onSave }: { onClose
               <select 
                 value={formData.fabricante}
                 onChange={e => setFormData({...formData, fabricante: e.target.value as Fabricante})}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
               >
                 {FABRICANTES.map(f => <option key={f} value={f}>{f}</option>)}
               </select>
@@ -4292,7 +4292,7 @@ function CommandForm({ onClose, user, initialData, addToast, onSave }: { onClose
               <select 
                 value={formData.categoria}
                 onChange={e => setFormData({...formData, categoria: e.target.value})}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
               >
                 {CATEGORIAS.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
@@ -4303,7 +4303,7 @@ function CommandForm({ onClose, user, initialData, addToast, onSave }: { onClose
                 value={formData.subgrupo}
                 onChange={e => setFormData({...formData, subgrupo: e.target.value})}
                 placeholder="Ex: Core, Acesso, Distribuicao"
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
               />
             </div>
             <div className="space-y-2">
@@ -4312,7 +4312,7 @@ function CommandForm({ onClose, user, initialData, addToast, onSave }: { onClose
                 value={formData.tags}
                 onChange={e => setFormData({...formData, tags: e.target.value})}
                 placeholder="bgp, routing, core"
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
               />
             </div>
           </div>
@@ -4323,7 +4323,7 @@ function CommandForm({ onClose, user, initialData, addToast, onSave }: { onClose
               id="isPremium"
               checked={formData.isPremium}
               onChange={e => setFormData({...formData, isPremium: e.target.checked})}
-              className="w-4 h-4 rounded border-zinc-800 text-amber-500 focus:ring-amber-500 bg-zinc-900"
+              className="w-4 h-4 rounded border-zinc-800 text-amber-500 focus:ring-amber-500 bg-zinc-900 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
             />
             <label htmlFor="isPremium" className="flex items-center gap-2 text-sm font-medium text-amber-500 cursor-pointer">
               <Star size={16} fill="currentColor" /> Marcar como Comando Premium
@@ -4372,7 +4372,7 @@ function CommandForm({ onClose, user, initialData, addToast, onSave }: { onClose
                     value={item.comando}
                     onChange={e => updateItem(index, 'comando', e.target.value)}
                     placeholder="Digite o comando aqui..."
-                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:border-emerald-500/50 h-20 resize-none"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:border-emerald-500/50 h-20 resize-none text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
                   />
                 </div>
                 
@@ -4396,7 +4396,7 @@ function CommandForm({ onClose, user, initialData, addToast, onSave }: { onClose
                 value={formData.linkExterno}
                 onChange={e => setFormData({...formData, linkExterno: e.target.value})}
                 placeholder="https://exemplo.com/documentacao"
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500/50 text-emerald-300 placeholder:text-emerald-500 caret-emerald-300"
               />
             </div>
           </div>
